@@ -2,6 +2,23 @@ import { jsonErr, jsonOk, readJson } from "../../_utils";
 import { supabaseService } from "@/lib/supabase";
 import { sendOrderReceipt } from "@/services/email";
 
+interface WebhookPayload {
+  id?: string;
+  checkout_id?: string;
+  status?: string;
+  event?: string;
+}
+
+interface OrderItem {
+  quantity: number;
+  unit_price_cents: number;
+  total_cents: number;
+  product_id: string;
+  products: {
+    name: string;
+  }[] | null;
+}
+
 export async function POST(req: Request) {
   const secret = req.headers.get("x-webhook-secret");
   if (!secret || secret !== process.env.SUMUP_WEBHOOK_SECRET) {
@@ -9,7 +26,7 @@ export async function POST(req: Request) {
   }
 
   try {
-    const payload = await readJson<any>(req);
+    const payload = await readJson<WebhookPayload>(req);
     // Ajuste aqui conforme payload real da SumUp:
     const checkoutId: string | undefined = payload?.id || payload?.checkout_id;
     const status: string | undefined = payload?.status || payload?.event;
@@ -43,15 +60,14 @@ export async function POST(req: Request) {
       sb
         .from("order_items")
         .select("quantity,unit_price_cents,total_cents,product_id,products(name)")
-        .eq("order_id", order.id)
-        .leftJoin("products", "order_items.product_id", "products.id"),
+        .eq("order_id", order.id),
     ]);
 
     if (itemsErr) throw itemsErr;
 
     const emailItems =
-      (items || []).map((it: any) => ({
-        name: it.products?.name ?? "Produto",
+      (items || []).map((it: OrderItem) => ({
+        name: it.products?.[0]?.name ?? "Produto",
         quantity: it.quantity,
         unit_price_cents: it.unit_price_cents,
         total_cents: it.total_cents,
@@ -68,7 +84,7 @@ export async function POST(req: Request) {
     });
 
     return jsonOk({ ok: true });
-  } catch (e: any) {
+  } catch (e) {
     if (e instanceof Response) return e;
     console.error("webhooks/sumup error:", e);
     return jsonErr("Erro ao processar webhook.", 500);

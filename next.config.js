@@ -1,15 +1,21 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   eslint: {
-    // Disable ESLint during builds to avoid blocking deployments
+    // Warning: This allows production builds to successfully complete even if
+    // your project has ESLint errors.
     ignoreDuringBuilds: true,
   },
   typescript: {
-    // Disable type checking during builds (optional)
+    // Warning: This allows production builds to successfully complete even if
+    // your project has type errors.
     ignoreBuildErrors: false,
   },
   images: {
     domains: [],
+  },
+  experimental: {
+    // Disable SWC minifier if having issues
+    swcMinify: false,
   },
 }
 
