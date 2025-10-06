@@ -5,7 +5,7 @@ export const supabasePublic = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
 );
 
-// use APENAS no servidor (APIs) – nunca importar em componentes client
+// use APENAS em rotas servidoras
 export const supabaseService = () =>
   createClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,

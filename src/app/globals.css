@@ -1,26 +1,39 @@
+/* Tailwind v4 */
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Tokens da APLLO (cores e fontes) */
+@theme {
+  /* cores */
+  --color-apllo-red:    #b4181d;
+  --color-apllo-cream:  #fef7d5;
+  --color-apllo-caramel:#f7a82c;
+
+  /* fontes */
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-display: "Quicksand", ui-sans-serif, system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@font-face {
+  font-family: "Tan Nimbus";
+  src: url("../../public/fonts/tan-nimbus.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@font-face {
+  font-family: "Tan Nimbus";
+  src: url("../../public/fonts/tan-nimbus.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@font-face {
+  font-family: 'Nimbus';
+  src: url('/fonts/tan-nimbus.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
 }
+
+/* (opcional) altura total para layouts cheios */
+html, body { height: 100%; }
