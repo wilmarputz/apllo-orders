@@ -14,16 +14,3 @@ export default function Home() {
     </ClientHomePage>
   );
 }
-        }, 100);
-      }
-    }
-  }, []);
-
-  return (
-    <main className="bg-apllo-cream">
-      <Hero />
-      <Products />
-      <OurHistory />
-    </main>
-  );
-}
