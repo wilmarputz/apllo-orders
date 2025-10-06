@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { Star } from "lucide-react";
 import AppleHero from "@/media/images/maçã.png";
 
 export default function Hero() {  return (
@@ -39,4 +38,5 @@ export default function Hero() {  return (
       </div>
     </section>
   );
+}
 }

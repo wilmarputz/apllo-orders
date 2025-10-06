@@ -1,19 +1,19 @@
-"use client";
-
-import { useEffect } from "react";
 import Hero from "@/components/Hero";
 import Products from "@/components/Products";
 import OurHistory from "@/components/OurHistory";
+import ClientHomePage from "@/components/ClientHomePage";
 
 export default function Home() {
-  useEffect(() => {
-    // Handle hash navigation when page loads
-    const hash = window.location.hash;
-    if (hash) {
-      const element = document.getElementById(hash.substring(1));
-      if (element) {
-        setTimeout(() => {
-          element.scrollIntoView({ behavior: 'smooth' });
+  return (
+    <ClientHomePage>
+      <main className="bg-apllo-cream">
+        <Hero />
+        <Products />
+        <OurHistory />
+      </main>
+    </ClientHomePage>
+  );
+}
         }, 100);
       }
     }

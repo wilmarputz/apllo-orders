@@ -40,7 +40,7 @@ export default function ParceriasPage() {
         mensagem: ""
       });
       setSubmitStatus("success");
-    } catch (error) {
+    } catch {
       setSubmitStatus("error");
     } finally {
       setIsSubmitting(false);
