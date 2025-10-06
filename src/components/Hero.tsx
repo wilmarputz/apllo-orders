@@ -20,16 +20,6 @@ export default function Hero() {  return (
                 <br />
                 Fácil de comer e difícil de partilhar!
               </p>
-
-              <div className="pt-2">
-                <a
-                  href="/lovers"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white px-4 py-2.5 sm:px-5 sm:py-3 text-[#b4181d] shadow-sm transition-transform hover:scale-[1.02] font-medium"
-                >
-                  <Star className="h-4 w-4" />
-                  <span className="text-sm sm:text-base">Ganhe pontos!</span>
-                </a>
-              </div>
             </div>
           </div>
 

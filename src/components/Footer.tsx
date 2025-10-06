@@ -13,13 +13,14 @@ export default function Footer() {
           <div className="md:col-span-4 space-y-6">
             {/* Logo */}
             <Link href="/" className="inline-block">
-              <Image 
-                src={Logo} 
-                alt="APLLO Logo" 
-                className="h-16 w-auto" 
-                width={64} 
-                height={64} 
-              />
+              <div className="relative h-24 w-24 rounded-full p-4 bg-apllo-cream ">
+                <Image 
+                  src={Logo} 
+                  alt="APLLO Logo" 
+                  fill
+                  className="object-contain p-1"
+                />
+              </div>
             </Link>
             
             {/* Column Title */}

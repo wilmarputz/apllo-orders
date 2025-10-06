@@ -44,7 +44,7 @@ export default function OurHistory() {
   };
 
   return (
-    <section className="w-full bg-[#fef7d5] px-4 sm:px-6 lg:px-8 pb-16">
+    <section id="nossa-historia" className="w-full bg-[#fef7d5] px-4 sm:px-6 lg:px-8 pb-16">
       <div className="mx-auto max-w-6xl">
         {/* Header */}
         <div className="bg-[#b4181d] mt-8 rounded-full mb-6 sm:mb-8">

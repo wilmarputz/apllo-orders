@@ -25,7 +25,7 @@ const products = [
 
 export default function Products() {
 	return (
-		<section className="w-full bg-[#FEF7D5] px-4 sm:px-6 lg:px-8">
+		<section id="produtos" className="w-full bg-[#FEF7D5] px-4 sm:px-6 lg:px-8">
 			<div className="mx-auto max-w-6xl">
 				{/* Red Header Section - Pill shaped */}
 				<div className="bg-[#b4181d] mt-8 rounded-full mb-6 sm:mb-8 relative overflow-hidden">
