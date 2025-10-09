@@ -72,31 +72,12 @@ export default function OurHistory() {
   // Portal
   useEffect(() => setMounted(true), []);
 
-  // Travar scroll fundo + fade do modal
+  // Fade do modal
   useEffect(() => {
     if (modalIndex === null) {
       setModalVisible(false);
-      // destrava
-      const top = document.body.style.top;
-      document.body.style.position = "";
-      document.body.style.top = "";
-      document.body.style.width = "";
-      document.body.style.left = "";
-      document.body.style.right = "";
-      if (top) {
-        const y = parseInt(top || "0", 10) * -1;
-        window.scrollTo(0, y);
-      }
       return;
     }
-
-    // trava
-    const y = window.scrollY;
-    document.body.style.position = "fixed";
-    document.body.style.top = `-${y}px`;
-    document.body.style.left = "0";
-    document.body.style.right = "0";
-    document.body.style.width = "100%";
 
     // dá tempo para aplicar o fade-in
     const id = setTimeout(() => setModalVisible(true), 10);

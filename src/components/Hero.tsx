@@ -7,7 +7,7 @@ import CupHero from "@/media/images/copoHero.png";
 export default function Hero() {  return (
     <section className="bg-[#b4181d] w-full">
       <div className="mx-auto max-w-5xl px-4 py-12 md:py-16 lg:py-20">
-        <div className="flex flex-col md:grid md:items-center gap-8 md:gap-12 md:grid-cols-2">
+        <div className="flex flex-col md:grid md:items-center gap-16 md:gap-12 md:grid-cols-2">
           {/* Lado esquerdo: texto */}
           <div className="relative order-1 md:order-1">
             <div className="space-y-4 sm:space-y-5 text-[#FEF7D5] text-center md:text-left">              <h1 className="font-['Nimbus'] text-4xl leading-[1.1] sm:text-5xl md:text-7xl lg:text-6xl">

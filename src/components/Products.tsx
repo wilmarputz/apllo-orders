@@ -55,14 +55,12 @@ export default function Products() {
 
 	const openProductModal = (product: typeof products[0]) => {
 		setSelectedProduct(product);
-		document.body.style.overflow = 'hidden'; // Prevent scrolling
 	};
 
 	const closeProductModal = () => {
 		setSelectedProduct(null);
 		setIsNutritionalTableOpen(false); // Close nutrition table when closing main modal
 		setIsAllergenInfoOpen(false); // Close allergen info when closing main modal
-		document.body.style.overflow = 'unset'; // Restore scrolling
 	};
 
 	const openNutritionalTable = () => {
@@ -111,19 +109,16 @@ export default function Products() {
 								onClick={() => openProductModal(product)}
 								aria-label={`Ver detalhes do produto ${product.name}`}
 							>
-								<h3 className="text-2xl font-bold font-[Nimbus]">
+								<h3 className="text-lg sm:text-xl md:text-2xl font-bold font-[Nimbus] drop-shadow-lg">
 									{product.name}
 								</h3>
-								<span className="text-lg font-medium mt-2 md:whitespace-nowrap md:truncate md:opacity-0 group-hover/article:opacity-100 group-focus-within/article:opacity-100 md:translate-y-2 group-hover/article:translate-y-0 group-focus-within/article:translate-y-0 transition duration-200 ease-[cubic-bezier(.5,.85,.25,1.8)] group-hover/article:delay-500 group-focus-within/article:delay-500">
-									Clique para ver detalhes
-								</span>
 							</button>
 							<Image
 								src={product.image}
 								alt={product.alt}
 								width={960}
 								height={480}
-								className="object-cover h-72 md:h-[420px] w-full"
+								className="object-cover md:h-[420px] w-full"
 							/>
 						</article>
 					))}
