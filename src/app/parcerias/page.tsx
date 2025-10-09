@@ -208,7 +208,7 @@ export default function ParceriasPage() {
             
             <div className="flex justify-center space-x-6">
               <a 
-                href="https://instagram.com/applofoods" 
+                href="https://www.instagram.com/sweetapllo" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="group flex flex-col items-center space-y-2 p-4 rounded-xl bg-white/10 hover:bg-white/20 transition-all duration-200"
@@ -220,7 +220,7 @@ export default function ParceriasPage() {
               </a>
               
               <a 
-                href="https://wa.me/351XXXXXXXXX" 
+                href="https://wa.me/351961265601" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="group flex flex-col items-center space-y-2 p-4 rounded-xl bg-white/10 hover:bg-white/20 transition-all duration-200"

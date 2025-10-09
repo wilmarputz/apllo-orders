@@ -1,9 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { useState, useRef } from "react";
-import { X, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { ChevronLeft, ChevronRight, MapPin, X } from "lucide-react";
+import { useFadeInOnScroll } from "@/lib/useFadeInOnScroll";
 
+// Imagens
 import History1 from "@/media/images/history1.png";
 import History2 from "@/media/images/history2.png";
 import History3 from "@/media/images/history3.png";
@@ -24,90 +27,179 @@ const historyImages = [
 ];
 
 export default function OurHistory() {
-  const [modalImage, setModalImage] = useState<number | null>(null);
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const [modalIndex, setModalIndex] = useState<number | null>(null);
+  const [mounted, setMounted] = useState(false); // portal safety
+  const [modalVisible, setModalVisible] = useState(false); // fade in/out
+  const [isPaused, setIsPaused] = useState(false);
 
-  const openModal = (i: number) => setModalImage(i);
-  const closeModal = () => setModalImage(null);
-  const nextImage = () => setModalImage((p) => (p !== null ? (p + 1) % historyImages.length : p));
-  const prevImage = () => setModalImage((p) => (p !== null ? (p === 0 ? historyImages.length - 1 : p - 1) : p));
+  const trackRef = useRef<HTMLDivElement>(null);
+  const { ref, isVisible } = useFadeInOnScroll<HTMLDivElement>();
 
-  const scroll = (direction: "left" | "right") => {
-    if (scrollContainerRef.current) {
-      const scrollAmount = 400;
-      const scrollLeft = scrollContainerRef.current.scrollLeft;
-      scrollContainerRef.current.scrollTo({
-        left: direction === "left" ? scrollLeft - scrollAmount : scrollLeft + scrollAmount,
-        behavior: "smooth",
-      });
+  // --- Auto scroll do carrossel ---
+  useEffect(() => {
+    const el = trackRef.current;
+    if (!el) return;
+
+    let raf = 0;
+    let x = el.scrollLeft;
+    const speed = 0.5;
+
+    const loop = () => {
+      if (!isPaused) {
+        x += speed;
+        const half = el.scrollWidth / 2;
+        if (x >= half) x = 0;
+        el.scrollLeft = x;
+      }
+      raf = requestAnimationFrame(loop);
+    };
+
+    raf = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(raf);
+  }, [isPaused]);
+
+  // Setas manuais
+  const scroll = (dir: "left" | "right") => {
+    const el = trackRef.current;
+    if (!el) return;
+    const amt = 400;
+    el.scrollTo({
+      left: dir === "left" ? el.scrollLeft - amt : el.scrollLeft + amt,
+      behavior: "smooth",
+    });
+  };
+
+  // Portal
+  useEffect(() => setMounted(true), []);
+
+  // Travar scroll fundo + fade do modal
+  useEffect(() => {
+    if (modalIndex === null) {
+      setModalVisible(false);
+      // destrava
+      const top = document.body.style.top;
+      document.body.style.position = "";
+      document.body.style.top = "";
+      document.body.style.width = "";
+      document.body.style.left = "";
+      document.body.style.right = "";
+      if (top) {
+        const y = parseInt(top || "0", 10) * -1;
+        window.scrollTo(0, y);
+      }
+      return;
+    }
+
+    // trava
+    const y = window.scrollY;
+    document.body.style.position = "fixed";
+    document.body.style.top = `-${y}px`;
+    document.body.style.left = "0";
+    document.body.style.right = "0";
+    document.body.style.width = "100%";
+
+    // dá tempo para aplicar o fade-in
+    const id = setTimeout(() => setModalVisible(true), 10);
+    return () => clearTimeout(id);
+  }, [modalIndex]);
+
+  // Navegação modal por teclado
+  useEffect(() => {
+    if (modalIndex === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setModalIndex(null);
+      if (e.key === "ArrowRight")
+        setModalIndex((i) => (i === null ? i : (i + 1) % historyImages.length));
+      if (e.key === "ArrowLeft")
+        setModalIndex((i) =>
+          i === null ? i : i === 0 ? historyImages.length - 1 : i - 1
+        );
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [modalIndex]);
+
+  // Swipe no modal (mobile)
+  const startX = useRef(0);
+  const swiping = useRef(false);
+  const onTouchStart = (e: React.TouchEvent) => {
+    startX.current = e.touches[0].clientX;
+    swiping.current = false;
+  };
+  const onTouchMove = (e: React.TouchEvent) => {
+    const dx = e.touches[0].clientX - startX.current;
+    if (Math.abs(dx) > 28) swiping.current = true;
+  };
+  const onTouchEnd = (e: React.TouchEvent) => {
+    const dx = e.changedTouches[0].clientX - startX.current;
+    if (Math.abs(dx) > 60) {
+      if (dx < 0) {
+        // next
+        setModalIndex((i) =>
+          i === null ? i : (i + 1) % historyImages.length
+        );
+      } else {
+        // prev
+        setModalIndex((i) =>
+          i === null ? i : i === 0 ? historyImages.length - 1 : i - 1
+        );
+      }
     }
   };
 
+  const duplicated = useMemo(
+    () => [...historyImages, ...historyImages],
+    []
+  );
+
   return (
-    <section id="nossa-historia" className="w-full bg-[#fef7d5] px-4 sm:px-6 lg:px-8 pb-16">
+    <section
+      id="nossa-historia"
+      ref={ref}
+      className={`w-full bg-[#fef7d5] px-4 sm:px-6 lg:px-8 pb-16 fade-in-section${
+        isVisible ? " visible" : ""
+      }`}
+    >
       <div className="mx-auto max-w-6xl">
-        {/* Header */}
-        <div className="bg-[#b4181d] mt-8 rounded-full mb-6 sm:mb-8">
-          <div className="px-8 sm:px-12 py-4 sm:py-5 flex items-center justify-center">
-            <div className="relative flex items-center">
-              <div className="w-16 sm:w-24 md:w-32 h-px bg-[#fef7d5]/70 mr-6 sm:mr-8" />
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#fef7d5] text-center font-display whitespace-nowrap">
-                Nossa História
-              </h2>
-              <div className="w-16 sm:w-24 md:w-32 h-px bg-[#fef7d5]/70 ml-6 sm:ml-8" />
-            </div>
+        {/* HEADER */}
+        <div className="bg-[#b4181d] mt-8 rounded-[30px] mb-6 sm:mb-8">
+          <div className="px-8 sm:px-12 py-4 sm:py-5 flex items-center">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#fef7d5] font-display whitespace-nowrap mr-6 sm:mr-8">
+              Nossa História
+            </h2>
+            <div className="flex-1 h-px bg-[#fef7d5]/70" />
           </div>
         </div>
 
-        {/* Subtítulo */}
-        <p className="text-center mb-8 sm:mb-12 text-lg sm:text-xl md:text-2xl text-[#b4181d] max-w-4xl mx-auto leading-relaxed">
+        {/* SUBTITLE */}
+        <p className="text-center mb-8 sm:mb-12 text-lg font-semibold sm:text-xl md:text-2xl text-[#b4181d] max-w-4xl mx-auto leading-relaxed">
           A APLLO surgiu de forma simples, mas com um propósito poderoso: relembrar a doçura da infância em cada mordida.
         </p>
 
-        {/* Simple Horizontal Scrollable Gallery */}
-        <div className="relative mb-12">
-          {/* Navigation arrows */}
-          <button
-            onClick={() => scroll("left")}
-            className="absolute left-0 top-1/2 -translate-y-1/2 z-10 p-2 rounded-full bg-white/80 hover:bg-white shadow-md -ml-4 sm:ml-0 focus:outline-none"
-            aria-label="Scroll left"
-          >
-            <ChevronLeft className="h-6 w-6 text-[#b4181d]" />
-          </button>
+        {/* CARROSSEL */}
+        <div
+          className="relative mb-12"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+        >
 
-          <button
-            onClick={() => scroll("right")}
-            className="absolute right-0 top-1/2 -translate-y-1/2 z-10 p-2 rounded-full bg-white/80 hover:bg-white shadow-md -mr-4 sm:mr-0 focus:outline-none"
-            aria-label="Scroll right"
-          >
-            <ChevronRight className="h-6 w-6 text-[#b4181d]" />
-          </button>
-
-          {/* Images container with horizontal scroll */}
-          <div
-            ref={scrollContainerRef}
-            className="flex overflow-x-auto pb-6 gap-6 snap-x snap-mandatory scrollbar-hide px-2"
-            style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-          >
-            {historyImages.map((img, i) => (
-              <div key={i} className="flex-none snap-center">
+          <div ref={trackRef} className="flex select-none gap-6 overflow-hidden px-4">
+            {duplicated.map((img, i) => (
+              <div key={`${img.alt}-${i}`} className="flex-none">
                 <button
-                  onClick={() => openModal(i)}
-                  className="group relative focus:outline-none rounded-[20px] overflow-hidden"
+                  onClick={() => setModalIndex(i % historyImages.length)}
+                  className="group relative overflow-hidden rounded-[20px] focus:outline-none"
                   aria-label={`Ver ${img.alt}`}
                 >
-                  <div className="relative w-[240px] md:w-[300px] lg:w-[320px] aspect-[3/4] overflow-hidden">
+                  <div className="relative aspect-[3/4] w-[240px] rounded-[20px] shadow-[0_10px_25px_rgba(0,0,0,0.1)] md:w-[300px] lg:w-[320px]">
                     <Image
                       src={img.src}
                       alt={img.alt}
                       fill
-                      className="object-cover transition-transform duration-300 group-hover:scale-105 rounded-[20px]"
+                      className="rounded-[20px] object-cover transition-transform duration-500 group-hover:scale-[1.06]"
                       sizes="(max-width:768px) 240px, (max-width:1024px) 300px, 320px"
                     />
-                    <div className="absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/10 rounded-[20px]" />
-
-                    {/* Custom focus ring that follows the rounded shape */}
-                    <div className="absolute inset-0 rounded-[20px] ring-[#b4181d] ring-offset-2 ring-opacity-70 pointer-events-none opacity-0 focus-within:opacity-100 group-focus-visible:opacity-100 transition-opacity" />
+                    <div className="absolute inset-0 rounded-[20px] bg-black/0 transition-colors duration-500 group-hover:bg-black/10" />
                   </div>
                 </button>
               </div>
@@ -115,33 +207,28 @@ export default function OurHistory() {
           </div>
         </div>
 
-        {/* Separador */}
-        <div className="mb-12 sm:mb-16 h-[2px] w-full bg-[#b4181d]" />
+        {/* SEPARATOR */}
+        <div className="mb-12 h-[2px] w-full bg-[#b4181d] sm:mb-16" />
 
-        {/* Texto + image (previously video placeholder) */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
-          {/* Left: History7 image instead of video placeholder */}
-          <div className="relative h-64 sm:h-80 lg:h-96 rounded-2xl overflow-hidden">
-            <Image
-              src={History7}
-              alt="APLLO na mídia"
-              fill
-              className="object-cover"
-            />
+        {/* TEXTO */}
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12">
+          <div className="relative h-64 overflow-hidden rounded-2xl sm:h-80 lg:h-96">
+            <Image src={History7} alt="APLLO na mídia" fill className="object-cover" />
           </div>
 
-          {/* Right: Story Content */}
           <div className="flex flex-col justify-center space-y-6">
-            <div className="flex items-center justify-center gap-3 mb-2">
+            <div className="mb-2 flex items-center justify-center gap-3">
               <MapPin className="h-10 w-10 text-[#b4181d]" />
-              <h3 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#b4181d] font-[Nimbus]">O Começo</h3>
+              <h3 className="font-[Nimbus] text-3xl font-bold text-[#b4181d] sm:text-4xl md:text-5xl">
+                O Começo
+              </h3>
             </div>
-            <p className="text-center text-base sm:text-lg text-[#b4181d] font-sans font-semibold leading-relaxed">
+            <p className="font-sans text-center text-base font-semibold leading-relaxed text-[#b4181d] sm:text-lg">
               A APLLO nasceu nas feirinhas de Lisboa, em espaços como a FIARTIL e a Feira da Ladra. Com uma estrutura
               simples, muito amor e vontade de compartilhar uma receita especial, começamos a conquistar os primeiros
-              clientes. Cada maçã era feita com cuidado, criando conexões instantâneas com quem provava.
+              clientes. Cada maçã é feita com cuidado, criando conexões instantâneas com quem prova.
             </p>
-            <p className="text-center text-base sm:text-lg text-[#b4181d] font-sans font-semibold leading-relaxed">
+            <p className="font-sans text-center text-base font-semibold leading-relaxed text-[#b4181d] sm:text-lg">
               Participamos também de eventos e colaborações — como as ações com a Glovo — que ampliaram nosso alcance.
               Em pouco tempo, a novidade se espalhou e as maçãs APLLO se tornaram presença marcante em diferentes cantos
               da cidade.
@@ -150,47 +237,73 @@ export default function OurHistory() {
         </div>
       </div>
 
-      {/* MODAL */}
-      {modalImage !== null && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
-          <div className="relative max-w-4xl max-h-[90vh] w-full h-full flex items-center justify-center">
-            <button
-              onClick={closeModal}
-              className="absolute top-4 right-4 z-10 rounded-full bg-white/20 p-2 text-white transition hover:bg-white/30"
+      {/* MODAL (Portal) */}
+      {mounted &&
+        modalIndex !== null &&
+        createPortal(
+          <div
+            className={`fixed inset-0 z-[9999] flex items-center justify-center bg-black/80 backdrop-blur-sm transition-opacity duration-300 ${
+              modalVisible ? "opacity-100" : "opacity-0"
+            }`}
+            // Clique fora para fechar
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setModalIndex(null);
+            }}
+          >
+            <div
+              className="relative w-full max-w-5xl overflow-auto rounded-2xl p-0"
+              // evita que o clique na área interna feche
+              onClick={(e) => e.stopPropagation()}
+              onTouchStart={onTouchStart}
+              onTouchMove={onTouchMove}
+              onTouchEnd={onTouchEnd}
             >
-              <X className="h-6 w-6" />
-            </button>
-            <button
-              onClick={prevImage}
-              className="absolute left-4 z-10 rounded-full bg-white/20 p-2 text-white transition hover:bg-white/30"
-            >
-              <ChevronLeft className="h-6 w-6" />
-            </button>
-            <button
-              onClick={nextImage}
-              className="absolute right-4 z-10 rounded-full bg-white/20 p-2 text-white transition hover:bg-white/30"
-            >
-              <ChevronRight className="h-6 w-6" />
-            </button>
+              {/* Área da imagem com altura garantida */}
+              <div className="relative h-[70vh] w-full md:h-[80vh]">
+                <Image
+                  src={historyImages[modalIndex].src}
+                  alt={historyImages[modalIndex].alt}
+                  fill
+                  className="object-contain"
+                  priority
+                />
+              </div>
 
-            <div className="relative w-full h-full max-w-3xl max-h-[80vh]">
-              <Image
-                src={historyImages[modalImage].src}
-                alt={historyImages[modalImage].alt}
-                fill
-                className="object-contain"
-              />
+              {/* Controles */}
+              <button
+                aria-label="Fechar"
+                onClick={() => setModalIndex(null)}
+                className="absolute right-4 top-4 rounded-full bg-white/20 p-2 text-white transition hover:bg-white/30"
+              >
+                <X className="h-6 w-6" />
+              </button>
+              <button
+                aria-label="Anterior"
+                onClick={() =>
+                  setModalIndex((i) => (i === null ? i : i === 0 ? historyImages.length - 1 : i - 1))
+                }
+                className="absolute left-4 top-1/2 -translate-y-1/2 rounded-full bg-white/20 p-2 text-white transition hover:bg-white/30"
+              >
+                <ChevronLeft className="h-6 w-6" />
+              </button>
+              <button
+                aria-label="Próxima"
+                onClick={() =>
+                  setModalIndex((i) => (i === null ? i : (i + 1) % historyImages.length))
+                }
+                className="absolute right-4 top-1/2 -translate-y-1/2 rounded-full bg-white/20 p-2 text-white transition hover:bg-white/30"
+              >
+                <ChevronRight className="h-6 w-6" />
+              </button>
+
+              {/* Indicador opcional */}
+              <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-black/40 px-3 py-1 text-xs text-white">
+                {modalIndex + 1} / {historyImages.length}
+              </div>
             </div>
-          </div>
-        </div>
-      )}
-
-      {/* Hide scrollbar */}
-      <style jsx>{`
-        .scrollbar-hide::-webkit-scrollbar {
-          display: none;
-        }
-      `}</style>
+          </div>,
+          document.body
+        )}
     </section>
   );
 }

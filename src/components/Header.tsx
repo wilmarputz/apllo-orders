@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Truck, Handshake, Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter, usePathname } from "next/navigation";
 
 import Logo from "@/media/images/MAÇA-APLLO-COR.png";
@@ -20,33 +20,91 @@ export default function Header() {
   const router = useRouter();
   const pathname = usePathname();
 
+  // Simple and reliable smooth scroll function
+  const smoothScrollTo = (elementId: string) => {
+    const element = document.getElementById(elementId);
+    if (!element) {
+      console.log(`Element with id "${elementId}" not found`);
+      return;
+    }
+
+    // Remove any existing scroll-behavior temporarily
+    document.documentElement.style.scrollBehavior = 'auto';
+    
+    // Calculate position
+    const headerHeight = 80;
+    const elementPosition = element.getBoundingClientRect().top + window.pageYOffset;
+    const offsetPosition = elementPosition - headerHeight;
+
+    console.log(`Scrolling to ${elementId} at position ${offsetPosition}`);
+
+    // Use a simple animation approach
+    const startPosition = window.pageYOffset;
+    const distance = offsetPosition - startPosition;
+    const duration = 1000;
+    let startTime: number | null = null;
+
+    function animateScroll(currentTime: number) {
+      if (startTime === null) startTime = currentTime;
+      const timeElapsed = currentTime - startTime;
+      const progress = Math.min(timeElapsed / duration, 1);
+      
+      // Easing function
+      const easeInOutQuad = (t: number) => t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
+      const easedProgress = easeInOutQuad(progress);
+      
+      const currentPosition = startPosition + (distance * easedProgress);
+      window.scrollTo(0, currentPosition);
+
+      if (progress < 1) {
+        requestAnimationFrame(animateScroll);
+      } else {
+        // Restore scroll-behavior
+        document.documentElement.style.scrollBehavior = 'smooth';
+      }
+    }
+
+    requestAnimationFrame(animateScroll);
+  };
+
+  // Handle smooth scroll when page loads with hash
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.location.hash) {
+      const hash = window.location.hash.slice(1);
+      console.log('Page loaded with hash:', hash);
+      setTimeout(() => {
+        smoothScrollTo(hash);
+      }, 500); // Longer timeout for page load
+    }
+  }, [pathname]);
+
   const handleSobreClick = (e: React.MouseEvent) => {
     e.preventDefault();
+    console.log('Sobre button clicked, pathname:', pathname);
     
     if (pathname !== '/') {
-      // If not on home page, navigate to home first then scroll
+      console.log('Navigating to home page first');
       router.push('/#nossa-historia');
     } else {
-      // If on home page, scroll directly
-      const historySection = document.getElementById('nossa-historia');
-      if (historySection) {
-        historySection.scrollIntoView({ behavior: 'smooth' });
-      }
+      console.log('Already on home page, scrolling to nossa-historia');
+      setTimeout(() => {
+        smoothScrollTo('nossa-historia');
+      }, 100);
     }
   };
 
   const handleProdutosClick = (e: React.MouseEvent) => {
     e.preventDefault();
+    console.log('Produtos button clicked, pathname:', pathname);
     
     if (pathname !== '/') {
-      // If not on home page, navigate to home first then scroll
+      console.log('Navigating to home page first');
       router.push('/#produtos');
     } else {
-      // If on home page, scroll directly
-      const productsSection = document.getElementById('produtos');
-      if (productsSection) {
-        productsSection.scrollIntoView({ behavior: 'smooth' });
-      }
+      console.log('Already on home page, scrolling to produtos');
+      setTimeout(() => {
+        smoothScrollTo('produtos');
+      }, 100);
     }
   };
 
@@ -79,7 +137,7 @@ export default function Header() {
           <nav className="hidden md:flex items-center gap-6 lg:gap-10 text-[15px]">
             <button 
               onClick={handleDeliveryClick} 
-              className="group inline-flex items-center gap-2 hover:opacity-80"
+              className="group inline-flex items-center gap-2 hover:opacity-80 cursor-pointer transition-all duration-200 hover:scale-105"
             >
               <Truck className="h-5 w-5" />
               <span>Delivery</span>
@@ -113,7 +171,7 @@ export default function Header() {
                   handleDeliveryClick(e);
                   setIsMenuOpen(false);
                 }}
-                className="flex items-center gap-3 py-2 hover:bg-[#B4181D]/10 rounded-lg px-2 transition-colors w-full text-left"
+                className="flex items-center gap-3 py-2 hover:bg-[#B4181D]/10 rounded-lg px-2 transition-colors w-full text-left cursor-pointer"
               >
                 <Truck className="h-5 w-5" />
                 <span>Delivery</span>
@@ -138,14 +196,14 @@ export default function Header() {
           <nav className="flex w-full items-center justify-center py-3 text-[15px] gap-2 min-w-max">
             <button 
               onClick={handleSobreClick}
-              className="font-medium px-4 hover:scale-110 transition-transform duration-200"
+              className="font-medium px-4 hover:scale-110 transition-transform duration-200 cursor-pointer"
             >
               SOBRE APLLO
             </button>
             <Sep />
             <button 
               onClick={handleProdutosClick}
-              className="font-medium px-4 hover:scale-110 transition-transform duration-200"
+              className="font-medium px-4 hover:scale-110 transition-transform duration-200 cursor-pointer"
             >
               PRODUTOS
             </button>

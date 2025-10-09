@@ -61,7 +61,7 @@ export default function Footer() {
             {/* Social Icons */}
             <div className="flex space-x-4">
               <a 
-                href="https://instagram.com/applofoods" 
+                href="https://www.instagram.com/sweetapllo" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="p-3 rounded-full bg-apllo-cream text-apllo-red transition-transform hover:scale-110"
@@ -69,7 +69,7 @@ export default function Footer() {
                 <Instagram className="w-5 h-5" />
               </a>
               <a 
-                href="https://tiktok.com/@applofoods" 
+                href="https://www.tiktok.com/@sweetapllo" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="p-3 rounded-full bg-apllo-cream text-apllo-red transition-transform hover:scale-110"
@@ -78,29 +78,6 @@ export default function Footer() {
               </a>
             </div>
           </div>
-        </div>
-      </div>
-      
-      {/* Bottom Links */}
-      <div className="border-t border-apllo-cream/20">
-        <div className="mx-auto max-w-6xl px-4 py-6">
-          <nav className="flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm text-apllo-cream/80">
-            <Link href="/privacidade" className="hover:opacity-100 hover:underline">
-              Política de privacidade
-            </Link>
-            <Link href="/lovers-termos" className="hover:opacity-100 hover:underline">
-              Apllo Lovers Termos
-            </Link>
-            <Link href="/legal" className="hover:opacity-100 hover:underline">
-              Aviso Legal
-            </Link>
-            <Link href="/cookies" className="hover:opacity-100 hover:underline">
-              Política de cookies
-            </Link>
-            <Link href="/contatos" className="hover:opacity-100 hover:underline">
-              Contatos e Parcerias
-            </Link>
-          </nav>
         </div>
       </div>
     </footer>
