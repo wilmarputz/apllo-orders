@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Instagram, MessageSquare } from "lucide-react";
-import Logo from "@/media/images/MAÇA-APLLO-COR.png";
 
 export default function Footer() {
   return (
@@ -15,7 +14,7 @@ export default function Footer() {
             <Link href="/" className="inline-block">
               <div className="relative h-24 w-24 rounded-full p-4 bg-apllo-cream ">
                 <Image 
-                  src={Logo} 
+                  src="/images/MAÇA-APLLO-COR.png" 
                   alt="APLLO Logo" 
                   fill
                   className="object-contain p-1"

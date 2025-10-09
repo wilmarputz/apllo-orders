@@ -6,10 +6,6 @@ import { Truck, Handshake, Menu, X } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useRouter, usePathname } from "next/navigation";
 
-import Logo from "@/media/images/MAÇA-APLLO-COR.png";
-import LogoText from "@/media/images/APLLO-ESCRITO-VERMELHO.png";
-import GlovoLogo from "@/media/images/glovologo.png";
-
 function Sep() {
   return <span className="mx-8 hidden h-6 w-px bg-[#B4181D]/30 sm:inline-block" />;
 }
@@ -120,14 +116,18 @@ export default function Header() {
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 sm:gap-6 px-4 py-2 sm:py-3">
           <Link href="/" className="flex items-center gap-2 sm:gap-3">
             <Image
-              src={Logo}
+              src="/images/MAÇA-APLLO-COR.png"
               alt="APLLO Apple Icon"
+              width={64}
+              height={64}
               className="h-12 sm:h-16 w-auto"
               priority
             />
             <Image 
-              src={LogoText}
+              src="/images/APLLO-ESCRITO-VERMELHO.png"
               alt="APLLO Text"
+              width={120}
+              height={64}
               className="h-12 sm:h-16 w-auto mt-3 sm:mt-4"
               priority
             />
@@ -234,7 +234,7 @@ export default function Header() {
               <div className="relative h-28 w-28 rounded-full p-1 border-4 border-[#b4181d] bg-white overflow-hidden">
                 <div className="relative h-full w-full rounded-full overflow-hidden flex items-center justify-center">
                   <Image 
-                    src={GlovoLogo}
+                    src="/images/glovologo.png"
                     alt="Glovo Logo"
                     width={100}
                     height={100}

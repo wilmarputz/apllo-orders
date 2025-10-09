@@ -6,24 +6,14 @@ import { createPortal } from "react-dom";
 import { ChevronLeft, ChevronRight, MapPin, X } from "lucide-react";
 import { useFadeInOnScroll } from "@/lib/useFadeInOnScroll";
 
-// Imagens
-import History1 from "@/media/images/history1.png";
-import History2 from "@/media/images/history2.png";
-import History3 from "@/media/images/history3.png";
-import History4 from "@/media/images/history4.png";
-import History5 from "@/media/images/history5.png";
-import History6 from "@/media/images/history6.png";
-import History7 from "@/media/images/history7.png";
-import History8 from "@/media/images/history8.png";
-
 const historyImages = [
-  { src: History1, alt: "APLLO na Fiartil - início da história" },
-  { src: History2, alt: "APLLO vendendo na praia" },
-  { src: History3, alt: "APLLO crescendo nas redes sociais" },
-  { src: History4, alt: "APLLO expandindo o negócio" },
-  { src: History5, alt: "APLLO em eventos" },
-  { src: History6, alt: "APLLO conquistando clientes" },
-  { src: History8, alt: "APLLO hoje" },
+  { src: "/images/history1.png", alt: "APLLO na Fiartil - início da história" },
+  { src: "/images/history2.png", alt: "APLLO vendendo na praia" },
+  { src: "/images/history3.png", alt: "APLLO crescendo nas redes sociais" },
+  { src: "/images/history4.png", alt: "APLLO expandindo o negócio" },
+  { src: "/images/history5.png", alt: "APLLO em eventos" },
+  { src: "/images/history6.png", alt: "APLLO conquistando clientes" },
+  { src: "/images/history8.png", alt: "APLLO hoje" },
 ];
 
 export default function OurHistory() {
@@ -194,7 +184,7 @@ export default function OurHistory() {
         {/* TEXTO */}
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12">
           <div className="relative h-64 overflow-hidden rounded-2xl sm:h-80 lg:h-96">
-            <Image src={History7} alt="APLLO na mídia" fill className="object-cover" />
+            <Image src="/images/history7.png" alt="APLLO na mídia" fill className="object-cover" />
           </div>
 
           <div className="flex flex-col justify-center space-y-6">

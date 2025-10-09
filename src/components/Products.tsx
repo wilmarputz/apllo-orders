@@ -5,15 +5,10 @@ import { useState } from "react";
 import { useFadeInOnScroll } from "@/lib/useFadeInOnScroll";
 import { X, FileText, AlertTriangle, Milk, Nut, Wheat } from "lucide-react";
 
-// You'll need to add these product images to your media/images folder
-import TradicionalImg from "@/media/images/Original_Pronta.png";
-import MatchaImg from "@/media/images/Matcha_Pronta.png";
-import CanelaImg from "@/media/images/Canela_Pronta.png";
-
 const products = [
 	{
 		name: "The Original",
-		image: TradicionalImg,
+		image: "/images/Original_Pronta.png",
 		alt: "APLLO Original - Caramelo Vermelho",
 		description: "A nossa maçã clássica com caramelo vermelho tradicional, uma experiência única e irresistível.",
 		allergens: [
@@ -24,7 +19,7 @@ const products = [
 	},
 	{
 		name: "Velvet Matcha",
-		image: MatchaImg,
+		image: "/images/Matcha_Pronta.png",
 		alt: "APLLO Matcha - Sabor japonês autêntico",
 		description: "Maçã caramelizada com autêntico chá matcha em pó, trazendo o sabor único e sofisticado do Japão.",
 		allergens: [
@@ -35,7 +30,7 @@ const products = [
 	},
 	{
 		name: "Iced Cinnamon",
-		image: CanelaImg,
+		image: "/images/Canela_Pronta.png",
 		alt: "APLLO Canela Passion - Canela aromática",
 		description: "Maçã caramelizada com canela em pó aromática, criando uma combinação perfeita e reconfortante.",
 		allergens: [
@@ -126,7 +121,7 @@ export default function Products() {
 
 			{/* Product Modal */}
 			{selectedProduct && (
-				<div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50" onClick={closeProductModal}>
+				<div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-[9999]" onClick={closeProductModal}>
 					<div 
 						className="bg-[#fef7d5] rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto"
 						onClick={(e) => e.stopPropagation()}
@@ -220,7 +215,7 @@ export default function Products() {
 
 			{/* Allergen Information Modal */}
 			{isAllergenInfoOpen && selectedProduct && (
-				<div className="fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50" onClick={closeAllergenInfo}>
+				<div className="fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-[9999]" onClick={closeAllergenInfo}>
 					<div 
 						className="bg-white rounded-3xl max-w-2xl w-full max-h-[95vh] overflow-y-auto shadow-2xl"
 						onClick={(e) => e.stopPropagation()}
@@ -296,7 +291,7 @@ export default function Products() {
 
 			{/* Nutritional Table Modal */}
 			{isNutritionalTableOpen && (
-				<div className="fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50" onClick={closeNutritionalTable}>
+				<div className="fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-[9999]" onClick={closeNutritionalTable}>
 					<div 
 						className="bg-white rounded-3xl max-w-4xl w-full max-h-[95vh] overflow-y-auto shadow-2xl"
 						onClick={(e) => e.stopPropagation()}
@@ -319,7 +314,7 @@ export default function Products() {
 							<div className="flex justify-center">
 								<div className="relative w-full max-w-lg">
 									<Image
-										src="/tabelaNutricionalApllo.png"
+										src="/images/tabelaNutricionalApllo.png"
 										alt="Tabela Nutricional APLLO - Informações completas dos produtos"
 										width={380}
 										height={330}

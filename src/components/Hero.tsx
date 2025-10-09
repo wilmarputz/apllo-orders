@@ -1,8 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import AppleHero from "@/media/images/maçã.png";
-import CupHero from "@/media/images/copoHero.png";
 
 export default function Hero() {  return (
     <section className="bg-[#b4181d] w-full">
@@ -56,7 +54,7 @@ export default function Hero() {  return (
               
               {/* Apple Image */}
               <Image
-                src={CupHero}
+                src="/images/copoHero.png"
                 alt="Maçã caramelizada APLLO"
                 fill
                 className="object-cover relative z-10 transition-transform duration-300 hover:scale-105"
