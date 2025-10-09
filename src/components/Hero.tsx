@@ -12,11 +12,11 @@ export default function Hero() {  return (
           <div className="relative order-1 md:order-1">
             <div className="space-y-4 sm:space-y-5 text-[#FEF7D5] text-center md:text-left">              <h1 className="font-['Nimbus'] text-4xl leading-[1.1] sm:text-5xl md:text-7xl lg:text-6xl">
                 The Original<br />
-                <span className="block mt-1 sm:mt-2 md:mt-3">Glazed Aplle</span>
+                <span className="block mt-1 sm:mt-2 md:mt-3 pt-[10px]">Glazed Aplle</span>
               </h1>
 
               <p className="max-w-xl mx-auto md:mx-0 text-lg/7 sm:text-xl/8 md:text-2xl/8 text-[#FEF7D5]">
-                Maçã caramelizada como você nunca viu.
+                Maçã caramelizada como você nunca experimentou.
                 <br />
                 Fácil de comer e difícil de partilhar!
               </p>
@@ -37,7 +37,7 @@ export default function Hero() {  return (
               </defs>
             </svg>
 
-            <div className="relative mx-auto w-52 sm:w-64 md:w-76 lg:w-88 xl:w-96 aspect-[3/4]">
+            <div className="relative mx-auto w-60 sm:w-72 md:w-80 lg:w-96 xl:w-[28rem] aspect-[3/4]">
               {/* Background shape with clip path - positioned between background and apple */}
               <div 
                 className="absolute inset-0 transform scale-125 z-0"

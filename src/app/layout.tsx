@@ -7,6 +7,16 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "apllo",
   description: "Fácil de comer e difícil de partilhar!",
+  openGraph: {
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "APLLO OG Image",
+      },
+    ],
+  },
 };
 
 export default function RootLayout({
@@ -24,4 +34,3 @@ export default function RootLayout({
     </html>
   );
 }
-        
