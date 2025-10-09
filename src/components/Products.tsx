@@ -9,7 +9,6 @@ import { X, FileText, AlertTriangle, Milk, Nut, Wheat } from "lucide-react";
 import TradicionalImg from "@/media/images/Original_Pronta.png";
 import MatchaImg from "@/media/images/Matcha_Pronta.png";
 import CanelaImg from "@/media/images/Canela_Pronta.png";
-import TabelaNutricional from "@/media/images/tabelaNutricionalApllo.png";
 
 const products = [
 	{
@@ -320,7 +319,7 @@ export default function Products() {
 							<div className="flex justify-center">
 								<div className="relative w-full max-w-lg">
 									<Image
-										src={TabelaNutricional}
+										src="/tabelaNutricionalApllo.png"
 										alt="Tabela Nutricional APLLO - Informações completas dos produtos"
 										width={380}
 										height={330}
