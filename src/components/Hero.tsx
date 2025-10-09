@@ -17,8 +17,6 @@ export default function Hero() {  return (
 
               <p className="max-w-xl mx-auto md:mx-0 text-lg/7 sm:text-xl/8 md:text-2xl/8 text-[#FEF7D5]">
                 Maçã caramelizada como você nunca experimentou.
-                <br />
-                Fácil de comer e difícil de partilhar!
               </p>
             </div>
           </div>
