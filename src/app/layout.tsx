@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     locale: "pt_PT",
     images: [
       {
-        url: "https://www.sweetapllo.com/og-image.png",
+        url: "https://www.sweetapllo.com/og-image.jpg",
         width: 1200,
         height: 630,
         alt: "APLLO — Maçã Caramelizada Artesanal",
