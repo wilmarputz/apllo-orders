@@ -21,11 +21,11 @@ export const metadata: Metadata = {
     "APLLO maçã caramelizada"
   ],
   openGraph: {
-    title: "APLLO • Maçã Caramelizada & Maçã do Amor Artesanal em Lisboa",
+    title: "apllo",
     description:
-      "Descubra a APLLO — a marca portuguesa que reinventou a maçã do amor e a maçã caramelizada. Feita com carinho, entregue em Lisboa e Cascais.",
+      "Descubra a apllo — a marca portuguesa que reinventou a maçã do amor e a maçã caramelizada. Feita com carinho.",
     url: "https://www.sweetapllo.com/",
-    siteName: "APLLO",
+    siteName: "apllo",
     type: "website",
     locale: "pt_PT",
     images: [
