@@ -1,9 +1,10 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import { useState } from "react";
 import { useFadeInOnScroll } from "@/lib/useFadeInOnScroll";
 import { X, FileText, AlertTriangle, Milk, Nut, Wheat } from "lucide-react";
+import Modal from "@/components/ui/Modal";
 
 const products = [
 	{
@@ -103,7 +104,7 @@ export default function Products() {
 								onClick={() => openProductModal(product)}
 								aria-label={`Ver detalhes do produto ${product.name}`}
 							>
-								<h3 className="text-lg sm:text-xl md:text-2xl font-bold font-[Nimbus] drop-shadow-lg">
+								<h3 className="text-lg sm:text-xl md:text-2xl font-bold font-[Nimbus]">
 									{product.name}
 								</h3>
 							</button>
@@ -121,11 +122,8 @@ export default function Products() {
 
 			{/* Product Modal */}
 			{selectedProduct && (
-				<div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-[9999]" onClick={closeProductModal}>
-					<div 
-						className="bg-[#fef7d5] rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto"
-						onClick={(e) => e.stopPropagation()}
-					>
+				<Modal isOpen={!!selectedProduct} onClose={closeProductModal}>
+					<div className="bg-[#fef7d5] rounded-3xl max-w-4xl w-full overflow-y-auto">
 						{/* Modal Header */}
 						<div className="bg-[#b4181d] rounded-t-3xl p-6 relative">
 							<button
@@ -157,13 +155,13 @@ export default function Products() {
 								</div>
 
 								{/* Product Information */}
-								<div className="space-y-6 text-center">
+								<div className="space-y-6">
 									{/* Description */}
 									<div>
 										<h3 className="text-xl font-bold text-[#b4181d] mb-3 font-display">
 											Descrição
 										</h3>
-										<p className="text-gray-700 leading-relaxed font-semibold">
+										<p className="text-gray-700 leading-relaxed">
 											{selectedProduct.description}
 										</p>
 									</div>
@@ -173,36 +171,36 @@ export default function Products() {
 										<h3 className="text-xl font-bold text-[#b4181d] mb-3 font-display">
 											Ingredientes
 										</h3>
-										<p className="text-gray-700 leading-relaxed font-semibold">
+										<p className="text-gray-700 leading-relaxed">
 											{selectedProduct.ingredients}
 										</p>
 									</div>
 
 									{/* Information Buttons - Side by side */}
-									<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-[100px]">
+									<div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
 										{/* Nutritional Information Button */}
 										<div>
-											<h3 className="text-lg font-semibold text-[#b4181d] mb-2 font-display text-center">
+											<h3 className="sr-only">
 												Informação Nutricional
 											</h3>
 											<button
 												onClick={openNutritionalTable}
-												className="w-full bg-[#fef7d5] hover:bg-[#f7a82c]/20 text-[#b4181d] py-3 px-4 rounded-lg text-sm font-medium transition-colors duration-200 border border-[#b4181d]/30 hover:border-[#b4181d] cursor-pointer"
+												className="w-full rounded-lg border border-[#b4181d]/30 px-4 py-3 text-[#b4181d] hover:bg-[#b4181d]/10 transition-colors cursor-pointer"
 											>
-												Ver Tabela Completa
+												Informação Nutricional
 											</button>
 										</div>
 
 										{/* Allergens Button */}
 										<div>
-											<h3 className="text-lg font-semibold text-[#b4181d] mb-2 font-display text-center">
+											<h3 className="sr-only">
 												Informação Alergénica
 											</h3>
 											<button
 												onClick={openAllergenInfo}
-												className="w-full bg-[#fef7d5] hover:bg-[#f7a82c]/20 text-[#f7a82c] py-3 px-4 rounded-lg text-sm font-medium transition-colors duration-200 border border-[#f7a82c]/30 hover:border-[#f7a82c] cursor-pointer"
+												className="w-full rounded-lg border border-[#b4181d]/30 px-4 py-3 text-[#b4181d] hover:bg-[#b4181d]/10 transition-colors cursor-pointer"
 											>
-												Ver Informações
+												Ver Informações Alergénicas
 											</button>
 										</div>
 									</div>
@@ -210,16 +208,13 @@ export default function Products() {
 							</div>
 						</div>
 					</div>
-				</div>
+				</Modal>
 			)}
 
 			{/* Allergen Information Modal */}
 			{isAllergenInfoOpen && selectedProduct && (
-				<div className="fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-[9999]" onClick={closeAllergenInfo}>
-					<div 
-						className="bg-white rounded-3xl max-w-2xl w-full max-h-[95vh] overflow-y-auto shadow-2xl"
-						onClick={(e) => e.stopPropagation()}
-					>
+				<Modal isOpen={isAllergenInfoOpen} onClose={closeAllergenInfo}>
+					<div className="bg-white rounded-3xl max-w-2xl w-full max-h-[95vh] overflow-y-auto shadow-2xl">
 						{/* Modal Header */}
 						<div className="bg-orange-500 rounded-t-3xl p-6 relative">
 							<button
@@ -286,16 +281,13 @@ export default function Products() {
 							</div>
 						</div>
 					</div>
-				</div>
+				</Modal>
 			)}
 
 			{/* Nutritional Table Modal */}
 			{isNutritionalTableOpen && (
-				<div className="fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-[9999]" onClick={closeNutritionalTable}>
-					<div 
-						className="bg-white rounded-3xl max-w-4xl w-full max-h-[95vh] overflow-y-auto shadow-2xl"
-						onClick={(e) => e.stopPropagation()}
-					>
+				<Modal isOpen={isNutritionalTableOpen} onClose={closeNutritionalTable}>
+					<div className="bg-white rounded-3xl max-w-4xl w-full max-h-[95vh] overflow-y-auto shadow-2xl">
 						{/* Modal Header */}
 						<div className="bg-[#b4181d] rounded-t-3xl p-6 relative">
 							<button
@@ -304,8 +296,8 @@ export default function Products() {
 							>
 								<X className="w-6 h-6" />
 							</button>
-							<h2 className="text-3xl sm:text-4xl font-bold text-[#fef7d5] text-center font-[Nimbus]">
-								Tabela Nutricional APLLO
+							<h2 className="text-2xl sm:text-3xl font-bold text-[#fef7d5] text-center font-[Nimbus] pr-16">
+								Tabela Nutricional
 							</h2>
 						</div>
 
@@ -325,7 +317,7 @@ export default function Products() {
 							</div>
 						</div>
 					</div>
-				</div>
+				</Modal>
 			)}
 		</section>
 	);

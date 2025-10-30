@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Truck, Handshake, Menu, X } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useRouter, usePathname } from "next/navigation";
+import Modal from "@/components/ui/Modal";
 
 function Sep() {
   return <span className="mx-8 hidden h-6 w-px bg-[#B4181D]/30 sm:inline-block" />;
@@ -208,7 +209,7 @@ export default function Header() {
               PRODUTOS
             </button>
             <Sep />
-            <Link href="/parcerias" className="font-medium px-4 hover:scale-110 transition-transform duration-200">
+            <Link href="/#contatos" className="font-medium px-4 hover:scale-110 transition-transform duration-200">
               CONTATOS
             </Link>
           </nav>
@@ -216,11 +217,10 @@ export default function Header() {
       </div>
 
       {/* Glovo Popup */}
-      {isGlovoPopupOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70">
-          <div className="bg-[#fef7d5] p-8 rounded-2xl max-w-md w-full shadow-xl mx-4">
+      <Modal isOpen={isGlovoPopupOpen} onClose={() => setIsGlovoPopupOpen(false)}>
+        <div className="bg-[#fef7d5] p-8 rounded-2xl max-w-md w-full shadow-xl mx-4">
             <div className="flex justify-between items-center mb-6">
-              <h3 className="text-2xl font-bold text-[#b4181d] font-display">Delivery com Glovo</h3>
+              <h3 className="text-2xl font-bold text-[#b4181d] font-display">Entrega via WhatsApp</h3>
               <button 
                 onClick={() => setIsGlovoPopupOpen(false)}
                 className="p-1 hover:bg-[#b4181d]/10 rounded-full"
@@ -229,13 +229,13 @@ export default function Header() {
               </button>
             </div>
             
-            {/* Updated Glovo logo container with rounded border */}
+            {/* Updated WhatsApp logo container with rounded border */}
             <div className="flex items-center justify-center my-6">
-              <div className="relative h-28 w-28 rounded-full p-1 border-4 border-[#b4181d] bg-white overflow-hidden">
+              <div className="relative h-34 w-34 rounded-full p-1 border-4 border-[#179E17] bg-[#fef7d5] overflow-hidden">
                 <div className="relative h-full w-full rounded-full overflow-hidden flex items-center justify-center">
                   <Image 
-                    src="/images/glovologo.png"
-                    alt="Glovo Logo"
+                    src="/images/whatsapp.png"
+                    alt="WhatsApp Logo"
                     width={100}
                     height={100}
                     className="object-contain"
@@ -244,23 +244,22 @@ export default function Header() {
               </div>
             </div>
             
-            <p className="text-[#b4181d] mb-6 text-center">
+            <p className="hidden text-[#b4181d] mb-6 text-center">
               Clique no botão abaixo para fazer seu pedido através do nosso parceiro Glovo
             </p>
-            
+            <p className="text-[#b4181d] mb-6 text-center">Fale conosco no WhatsApp para fazer seu pedido.</p>
             <div className="flex justify-center">
-              <a 
-                href="https://glovoapp.com/pt/pt/lisboa/apllo/" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="bg-[#b4181d] text-white py-3 px-8 rounded-xl font-medium hover:bg-[#b4181d]/90 transition-colors text-center w-full"
-              >
-                Pedir no Glovo
-              </a>
+            <a 
+              href="https://wa.me/351961265601?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido%20APLLO."
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="bg-[#b4181d] text-white py-3 px-8 rounded-xl font-medium hover:bg-[#b4181d]/90 transition-colors text-center w-full"
+            >
+              Pedir no WhatsApp
+            </a>
             </div>
-          </div>
         </div>
-      )}
+      </Modal>
     </header>
   );
 }

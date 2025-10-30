@@ -1,7 +1,8 @@
+// src/app/parcerias/page.tsx
 "use client";
 
-import { useState } from "react";
-import { Handshake, Send, User, Mail, Building, MessageSquare, Instagram, MessageCircle } from "lucide-react";
+import React, { useState } from 'react';
+import { User, Mail, Building, MessageSquare, Send, Handshake } from 'lucide-react';
 
 export default function ParceriasPage() {
   const [formData, setFormData] = useState({
@@ -28,19 +29,32 @@ export default function ParceriasPage() {
     setSubmitStatus("idle");
 
     try {
-      // Simulate API call - replace with actual implementation
-      await new Promise(resolve => setTimeout(resolve, 2000));
-      
-      // Reset form on success
-      setFormData({
-        nome: "",
-        email: "",
-        empresa: "",
-        telefone: "",
-        mensagem: ""
+      const response = await fetch('/api/parcerias', {
+        method: 'POST',
+        headers: { 
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData)
       });
-      setSubmitStatus("success");
-    } catch {
+
+      const result = await response.json();
+
+      if (response.ok) {
+        // Reset form on success
+        setFormData({
+          nome: "",
+          email: "",
+          empresa: "",
+          telefone: "",
+          mensagem: ""
+        });
+        setSubmitStatus("success");
+      } else {
+        console.error('Server error:', result.error);
+        setSubmitStatus("error");
+      }
+    } catch (error) {
+      console.error('Network error:', error);
       setSubmitStatus("error");
     } finally {
       setIsSubmitting(false);
@@ -67,12 +81,12 @@ export default function ParceriasPage() {
         </div>
 
         {/* Form Container */}
-        <div className="bg-white rounded-2xl shadow-lg p-6 sm:p-8">
+        <div className="bg-white/95 rounded-xl border border-gray-200 p-6 sm:p-8">
           <form onSubmit={handleSubmit} className="space-y-6">
             {/* Name and Email Row */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <label htmlFor="nome" className="block text-sm font-semibold text-apllo-red mb-2">
+                <label htmlFor="nome" className="block text-sm font-medium text-apllo-red mb-2">
                   <User className="inline h-4 w-4 mr-2" />
                   Nome Completo *
                 </label>
@@ -83,14 +97,14 @@ export default function ParceriasPage() {
                   value={formData.nome}
                   onChange={handleInputChange}
                   required
-                  className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-apllo-red focus:outline-none transition-colors"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-apllo-red focus:outline-none transition-colors"
                   placeholder="Seu nome completo"
                   suppressHydrationWarning={true}
                 />
               </div>
 
               <div>
-                <label htmlFor="email" className="block text-sm font-semibold text-apllo-red mb-2">
+                <label htmlFor="email" className="block text-sm font-medium text-apllo-red mb-2">
                   <Mail className="inline h-4 w-4 mr-2" />
                   Email *
                 </label>
@@ -101,7 +115,7 @@ export default function ParceriasPage() {
                   value={formData.email}
                   onChange={handleInputChange}
                   required
-                  className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-apllo-red focus:outline-none transition-colors"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-apllo-red focus:outline-none transition-colors"
                   placeholder="seu@email.com"
                   suppressHydrationWarning={true}
                 />
@@ -111,7 +125,7 @@ export default function ParceriasPage() {
             {/* Company and Phone Row */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <label htmlFor="empresa" className="block text-sm font-semibold text-apllo-red mb-2">
+                <label htmlFor="empresa" className="block text-sm font-medium text-apllo-red mb-2">
                   <Building className="inline h-4 w-4 mr-2" />
                   Empresa/Organização
                 </label>
@@ -121,14 +135,14 @@ export default function ParceriasPage() {
                   name="empresa"
                   value={formData.empresa}
                   onChange={handleInputChange}
-                  className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-apllo-red focus:outline-none transition-colors"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-apllo-red focus:outline-none transition-colors"
                   placeholder="Nome da sua empresa"
                   suppressHydrationWarning={true}
                 />
               </div>
 
               <div>
-                <label htmlFor="telefone" className="block text-sm font-semibold text-apllo-red mb-2">
+                <label htmlFor="telefone" className="block text-sm font-medium text-apllo-red mb-2">
                   Telefone
                 </label>
                 <input
@@ -137,7 +151,7 @@ export default function ParceriasPage() {
                   name="telefone"
                   value={formData.telefone}
                   onChange={handleInputChange}
-                  className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-apllo-red focus:outline-none transition-colors"
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-apllo-red focus:outline-none transition-colors"
                   placeholder="+351 xxx xxx xxx"
                   suppressHydrationWarning={true}
                 />
@@ -146,7 +160,7 @@ export default function ParceriasPage() {
 
             {/* Message */}
             <div>
-              <label htmlFor="mensagem" className="block text-sm font-semibold text-apllo-red mb-2">
+              <label htmlFor="mensagem" className="block text-sm font-medium text-apllo-red mb-2">
                 <MessageSquare className="inline h-4 w-4 mr-2" />
                 Mensagem *
               </label>
@@ -157,7 +171,7 @@ export default function ParceriasPage() {
                 onChange={handleInputChange}
                 required
                 rows={5}
-                className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-apllo-red focus:outline-none transition-colors resize-vertical"
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:border-apllo-red focus:outline-none transition-colors resize-vertical"
                 placeholder="Conte-nos sobre sua proposta de parceria, seus objetivos e como podemos trabalhar juntos..."
                 suppressHydrationWarning={true}
               />
@@ -168,7 +182,7 @@ export default function ParceriasPage() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="bg-apllo-red text-white px-8 py-3 rounded-xl font-semibold hover:bg-apllo-red/90 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 flex items-center gap-2"
+                className="bg-apllo-red text-white px-8 py-3 rounded-xl font-medium hover:bg-apllo-red/90 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 flex items-center gap-2"
               >
                 {isSubmitting ? (
                   <>
@@ -186,13 +200,13 @@ export default function ParceriasPage() {
 
             {/* Status Messages */}
             {submitStatus === "success" && (
-              <div className="bg-green-50 border border-green-200 rounded-xl p-4 text-green-800 text-center">
+              <div className="bg-green-50 border border-green-200 rounded-lg p-4 text-green-800 text-center">
                 ✅ Mensagem enviada com sucesso! Entraremos em contato em breve.
               </div>
             )}
 
             {submitStatus === "error" && (
-              <div className="bg-red-50 border border-red-200 rounded-xl p-4 text-red-800 text-center">
+              <div className="bg-red-50 border border-red-200 rounded-lg p-4 text-red-800 text-center">
                 ❌ Erro ao enviar mensagem. Tente novamente ou entre em contato diretamente.
               </div>
             )}
@@ -201,7 +215,7 @@ export default function ParceriasPage() {
 
         {/* Contact Through Social Media */}
         <div className="mt-8 text-center">
-          <div className="bg-apllo-cream/10 backdrop-blur-sm rounded-2xl p-6">
+          <div className="backdrop-blur-sm rounded-2xl p-6">
             <h3 className="text-xl font-bold text-apllo-cream mb-6">
               Ou entre em contato conosco através das plataformas
             </h3>
@@ -211,22 +225,22 @@ export default function ParceriasPage() {
                 href="https://www.instagram.com/sweetapllo" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="group flex flex-col items-center space-y-2 p-4 rounded-xl bg-white/10 hover:bg-white/20 transition-all duration-200"
+                className="group flex flex-col items-center space-y-2 p-4 rounded-3xl hover:bg-white/20 transition-all duration-200"
               >
                 <div className="p-3 rounded-full bg-apllo-cream text-apllo-red group-hover:scale-110 transition-transform">
-                  <Instagram className="w-8 h-8" />
+                  <i className="fa-brands fa-instagram text-2xl"></i>
                 </div>
                 <span className="text-apllo-cream font-medium">Instagram</span>
               </a>
               
               <a 
-                href="https://wa.me/351961265601" 
+                href="https://wa.me/351961265601?text=Ol%C3%A1!%20Tenho%20interesse%20em%20parceria%20com%20a%20APLLO." 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="group flex flex-col items-center space-y-2 p-4 rounded-xl bg-white/10 hover:bg-white/20 transition-all duration-200"
+                className="group flex flex-col items-center space-y-2 p-4 rounded-3xl hover:bg-white/20 transition-all duration-200"
               >
                 <div className="p-3 rounded-full bg-apllo-cream text-apllo-red group-hover:scale-110 transition-transform">
-                  <MessageCircle className="w-8 h-8" />
+                  <i className="fa-brands fa-whatsapp text-2xl"></i>
                 </div>
                 <span className="text-apllo-cream font-medium">WhatsApp</span>
               </a>

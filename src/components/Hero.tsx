@@ -8,9 +8,10 @@ export default function Hero() {  return (
         <div className="flex flex-col md:grid md:items-center gap-16 md:gap-12 md:grid-cols-2">
           {/* Lado esquerdo: texto */}
           <div className="relative order-1 md:order-1">
-            <div className="space-y-4 sm:space-y-5 text-[#FEF7D5] text-center md:text-left">              <h1 className="font-['Nimbus'] text-4xl leading-[1.1] sm:text-5xl md:text-7xl lg:text-6xl">
+            <div className="space-y-4 sm:space-y-5 text-[#FEF7D5] text-center md:text-left">              
+              <h1 className="font-['Nimbus'] text-3xl leading-[1.1] sm:text-4xl md:text-5xl lg:text-5xl">
                 The Original<br />
-                <span className="block mt-1 sm:mt-2 md:mt-3 pt-[10px]">Glazed Aplle</span>
+                <span className="block mt-1 sm:mt-2 md:mt-3 pt-[10px]">Glazed Apple</span>
               </h1>
 
               <p className="max-w-xl mx-auto md:mx-0 text-lg/7 sm:text-xl/8 md:text-2xl/8 text-[#FEF7D5]">

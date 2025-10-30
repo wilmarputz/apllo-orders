@@ -1,79 +1,56 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Instagram, MessageSquare } from "lucide-react";
+import { Instagram } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-apllo-red text-apllo-cream mt-auto">
-      {/* Main Footer Content */}
-      <div className="mx-auto max-w-6xl px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-6">
-          {/* Column 1: Sobre nós */}
-          <div className="md:col-span-4 space-y-6">
-            {/* Logo */}
-            <Link href="/" className="inline-block">
-              <div className="relative h-24 w-24 rounded-full p-4 bg-apllo-cream ">
-                <Image 
-                  src="/images/MAÇA-APLLO-COR.png" 
-                  alt="APLLO Logo" 
-                  fill
-                  className="object-contain p-1"
-                />
+    <footer id="contatos" className="w-full bg-apllo-red text-apllo-cream mt-auto">
+      <div className="mx-auto max-w-6xl px-4 py-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {/* Marca */}
+          <div className="space-y-4">
+            <Link href="/" className="inline-block" aria-label="Página inicial">
+              <div className="relative h-16 w-16 rounded-full p-3 bg-apllo-cream">
+                <Image src="/images/APLLO-CIRCULO.png" alt="APLLO Logo" fill className="object-contain" />
               </div>
             </Link>
-            
-            {/* Column Title */}
-            <h3 className="text-xl font-display">Sobre nós</h3>
-            
-            {/* Links */}
-            <nav className="space-y-3">
-              <Link href="/nossa-historia" className="block hover:underline transition-all">
-                Nossa História
-              </Link>
-              <Link href="/produtos" className="block hover:underline transition-all">
-                Produtos
-              </Link>
-            </nav>
           </div>
-          
-          {/* Column 2: Informação Nutricional e Alérgenicos */}
-          <div className="md:col-span-4 space-y-6">
-            {/* Column Title */}
-            <h3 className="text-xl font-display">Informação Nutricional e Alergénicos</h3>
-            
-            {/* Links */}
-            <nav className="space-y-3">
-              <Link href="/info-nutricional" className="block hover:underline transition-all">
-                Informação Nutricional
-              </Link>
-              <Link href="/alergenicos" className="block hover:underline transition-all">
-                Alergénicos
-              </Link>
-            </nav>
-          </div>
-          
-          {/* Column 3: Social Media */}
-          <div className="md:col-span-4 space-y-6 md:border-l md:border-apllo-cream/30 md:pl-8">
-            {/* Column Title */}
-            <h3 className="text-xl font-display">Siga-nos nas redes!</h3>
-            
-            {/* Social Icons */}
-            <div className="flex space-x-4">
-              <a 
-                href="https://www.instagram.com/sweetapllo" 
-                target="_blank" 
+
+          {/* Links */}
+          <nav className="grid grid-cols-2 gap-4 text-sm">
+            <div className="space-y-2">
+              <p className="text-xs uppercase tracking-wide text-apllo-cream/70">Navegação</p>
+              <Link href="/#nossa-historia" className="block hover:underline">Nossa História</Link>
+              <Link href="/#produtos" className="block hover:underline">Produtos</Link>
+            </div>
+            <div className="space-y-2">
+              <p className="text-xs uppercase tracking-wide text-apllo-cream/70">Informações</p>
+              <Link href="/#produtos" className="block hover:underline">Informação Nutricional</Link>
+              <Link href="/#produtos" className="block hover:underline">Alergénicos</Link>
+            </div>
+          </nav>
+
+          {/* Social */}
+          <div className="md:justify-self-end">
+            <p className="text-xs uppercase tracking-wide text-apllo-cream/70 mb-3">Siga-nos</p>
+            <div className="flex gap-3">
+              <a
+                href="https://www.instagram.com/sweetapllo"
+                target="_blank"
                 rel="noopener noreferrer"
-                className="p-3 rounded-full bg-apllo-cream text-apllo-red transition-transform hover:scale-110"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-apllo-cream text-apllo-red hover:opacity-90"
+                aria-label="Instagram"
               >
-                <Instagram className="w-5 h-5" />
+                <Instagram className="h-4 w-4" />
               </a>
-              <a 
-                href="https://www.tiktok.com/@sweetapllo" 
-                target="_blank" 
+              <a
+                href="https://www.tiktok.com/@sweetapllo"
+                target="_blank"
                 rel="noopener noreferrer"
-                className="p-3 rounded-full bg-apllo-cream text-apllo-red transition-transform hover:scale-110"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-apllo-cream text-apllo-red hover:opacity-90"
+                aria-label="TikTok"
               >
-                <MessageSquare className="w-5 h-5" />
+                <i className="fa-brands fa-tiktok text-[16px]"></i>
               </a>
             </div>
           </div>
