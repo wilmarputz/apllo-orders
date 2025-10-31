@@ -123,23 +123,23 @@ export default function Products() {
 			{/* Product Modal */}
 			{selectedProduct && (
 				<Modal isOpen={!!selectedProduct} onClose={closeProductModal}>
-					<div className="bg-[#fef7d5] rounded-3xl max-w-4xl w-full overflow-y-auto">
+					<div className="bg-[#fef7d5] rounded-3xl max-w-4xl w-full max-h-[90vh] md:max-h-[95vh] overflow-hidden flex flex-col">
 						{/* Modal Header */}
-						<div className="bg-[#b4181d] rounded-t-3xl p-6 relative">
+						<div className="bg-[#b4181d] rounded-t-3xl p-4 sm:p-6 relative flex-shrink-0">
 							<button
 								onClick={closeProductModal}
-								className="absolute top-4 right-4 p-2 rounded-full bg-[#fef7d5] text-[#b4181d] hover:bg-[#fef7d5]/90 transition-colors"
+								className="absolute top-4 right-4 p-2 rounded-full bg-[#fef7d5] text-[#b4181d] hover:bg-[#fef7d5]/90 transition-colors z-10"
 							>
 								<X className="w-6 h-6" />
 							</button>
-							<h2 className="text-3xl sm:text-4xl font-bold text-[#fef7d5] text-center font-[Nimbus]">
+							<h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#fef7d5] text-center font-[Nimbus] pr-12">
 								{selectedProduct.name}
 							</h2>
 						</div>
 
-						{/* Modal Content */}
-						<div className="p-6 sm:p-8">
-							<div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+						{/* Modal Content - Scrollable */}
+						<div className="flex-1 overflow-y-auto p-4 sm:p-6 md:p-8">
+							<div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
 								{/* Product Image */}
 								<div className="flex justify-center">
 									<div className="rounded-3xl overflow-hidden max-w-sm w-full">
@@ -155,23 +155,23 @@ export default function Products() {
 								</div>
 
 								{/* Product Information */}
-								<div className="space-y-6">
+								<div className="space-y-4 md:space-y-6">
 									{/* Description */}
 									<div>
-										<h3 className="text-xl font-bold text-[#b4181d] mb-3 font-display">
+										<h3 className="text-lg md:text-xl font-bold text-[#b4181d] mb-2 md:mb-3 font-display">
 											Descrição
 										</h3>
-										<p className="text-gray-700 leading-relaxed">
+										<p className="text-gray-700 leading-relaxed text-sm md:text-base">
 											{selectedProduct.description}
 										</p>
 									</div>
 
 									{/* Ingredients */}
 									<div>
-										<h3 className="text-xl font-bold text-[#b4181d] mb-3 font-display">
+										<h3 className="text-lg md:text-xl font-bold text-[#b4181d] mb-2 md:mb-3 font-display">
 											Ingredientes
 										</h3>
-										<p className="text-gray-700 leading-relaxed">
+										<p className="text-gray-700 leading-relaxed text-sm md:text-base">
 											{selectedProduct.ingredients}
 										</p>
 									</div>
@@ -185,7 +185,7 @@ export default function Products() {
 											</h3>
 											<button
 												onClick={openNutritionalTable}
-												className="w-full rounded-lg border border-[#b4181d]/30 px-4 py-3 text-[#b4181d] hover:bg-[#b4181d]/10 transition-colors cursor-pointer"
+												className="w-full rounded-lg border border-[#b4181d]/30 px-3 md:px-4 py-2 md:py-3 text-sm md:text-base text-[#b4181d] hover:bg-[#b4181d]/10 transition-colors cursor-pointer"
 											>
 												Informação Nutricional
 											</button>
@@ -198,7 +198,7 @@ export default function Products() {
 											</h3>
 											<button
 												onClick={openAllergenInfo}
-												className="w-full rounded-lg border border-[#b4181d]/30 px-4 py-3 text-[#b4181d] hover:bg-[#b4181d]/10 transition-colors cursor-pointer"
+												className="w-full rounded-lg border border-[#b4181d]/30 px-3 md:px-4 py-2 md:py-3 text-sm md:text-base text-[#b4181d] hover:bg-[#b4181d]/10 transition-colors cursor-pointer"
 											>
 												Ver Informações Alergénicas
 											</button>
@@ -214,22 +214,22 @@ export default function Products() {
 			{/* Allergen Information Modal */}
 			{isAllergenInfoOpen && selectedProduct && (
 				<Modal isOpen={isAllergenInfoOpen} onClose={closeAllergenInfo}>
-					<div className="bg-white rounded-3xl max-w-2xl w-full max-h-[95vh] overflow-y-auto shadow-2xl">
+					<div className="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] md:max-h-[95vh] overflow-hidden flex flex-col shadow-2xl">
 						{/* Modal Header */}
-						<div className="bg-orange-500 rounded-t-3xl p-6 relative">
+						<div className="bg-orange-500 rounded-t-3xl p-4 sm:p-6 relative flex-shrink-0">
 							<button
 								onClick={closeAllergenInfo}
-								className="absolute top-6 right-6 p-2 rounded-full bg-white text-orange-500 hover:bg-gray-100 transition-all duration-200 hover:scale-110 shadow-lg"
+								className="absolute top-4 sm:top-6 right-4 sm:right-6 p-2 rounded-full bg-white text-orange-500 hover:bg-gray-100 transition-all duration-200 hover:scale-110 shadow-lg z-10"
 							>
 								<X className="w-6 h-6" />
 							</button>
-							<h2 className="text-3xl sm:text-4xl font-bold text-white text-center font-[Nimbus]">
+							<h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white text-center font-[Nimbus] pr-12">
 								Informações Alergénicas
 							</h2>
 						</div>
 
-						{/* Modal Content */}
-						<div className="p-6 sm:p-10 text-center">
+						{/* Modal Content - Scrollable */}
+						<div className="flex-1 overflow-y-auto p-4 sm:p-6 md:p-10 text-center">
 							<div className="space-y-8">
 								{/* Product Name */}
 								<div>
@@ -287,22 +287,22 @@ export default function Products() {
 			{/* Nutritional Table Modal */}
 			{isNutritionalTableOpen && (
 				<Modal isOpen={isNutritionalTableOpen} onClose={closeNutritionalTable}>
-					<div className="bg-white rounded-3xl max-w-4xl w-full max-h-[95vh] overflow-y-auto shadow-2xl">
+					<div className="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] md:max-h-[95vh] overflow-hidden flex flex-col shadow-2xl">
 						{/* Modal Header */}
-						<div className="bg-[#b4181d] rounded-t-3xl p-6 relative">
+						<div className="bg-[#b4181d] rounded-t-3xl p-4 sm:p-6 relative flex-shrink-0">
 							<button
 								onClick={closeNutritionalTable}
-								className="absolute top-6 right-6 p-2 rounded-full bg-[#fef7d5] text-[#b4181d] hover:bg-[#fef7d5]/90 transition-all duration-200 hover:scale-110 shadow-lg"
+								className="absolute top-4 sm:top-6 right-4 sm:right-6 p-2 rounded-full bg-[#fef7d5] text-[#b4181d] hover:bg-[#fef7d5]/90 transition-all duration-200 hover:scale-110 shadow-lg z-10"
 							>
 								<X className="w-6 h-6" />
 							</button>
-							<h2 className="text-2xl sm:text-3xl font-bold text-[#fef7d5] text-center font-[Nimbus] pr-16">
+							<h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-[#fef7d5] text-center font-[Nimbus] pr-12">
 								Tabela Nutricional
 							</h2>
 						</div>
 
-						{/* Modal Content */}
-						<div className="p-6 sm:p-10">
+						{/* Modal Content - Scrollable */}
+						<div className="flex-1 overflow-y-auto p-4 sm:p-6 md:p-10">
 							<div className="flex justify-center">
 								<div className="relative w-full max-w-lg">
 									<Image
